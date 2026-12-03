@@ -1,0 +1,45 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #234C42;
+  --color-primary-hover: #193B33;
+  --color-background: #F7F6F1;
+  --color-accent: #D18A68;
+  --color-foreground: #27332F;
+  --color-surface: #FFFFFF;
+  --color-border: #E4E5DF;
+  --color-muted: #68756F;
+
+  --font-sans: "Inter", "Vazirmatn", sans-serif;
+  --font-serif: "Lora", "Vazirmatn", serif;
+  --font-persian: "Vazirmatn", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-persian);
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #DCE8DF;
+  color: #234C42;
+}
