@@ -276,7 +276,7 @@ export default function AIAssistant({
               className={fieldClass}
             >
               <option value="en">English</option>
-              <option value="fa">Persian - فارسی</option>
+              <option value="ps">Pashto - پښتو</option>
               <option value="prs">Dari - دری</option>
             </select>
           </div>

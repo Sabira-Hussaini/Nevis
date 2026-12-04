@@ -27,3 +27,20 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies and build
+node_modules/
+dist/
+
+# Temporary and backup files
+*.bak
+ai-source.txt
+editor-source.txt
+
+.env.*
+!.env.example

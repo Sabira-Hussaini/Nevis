@@ -1,74 +1,94 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X, ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "../common/LanguageSwitcher";
 
 const navigation = [
-  { label: "Features", href: "/#features" },
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "Pricing", href: "/#pricing" },
-];
+  { label: "nav.features", href: "/#features" },
+  { label: "nav.howItWorks", href: "/#how-it-works" },
+  { label: "nav.pricing", href: "/#pricing" },
+] as const;
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { t } = useTranslation();
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background">
       <nav
-        aria-label="Main navigation"
-        className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-6 lg:px-10"
+        aria-label={t("nav.mainNavigation")}
+        className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-6 lg:px-10"
       >
         {/* Brand */}
-       <Link
-  to="/"
-  aria-label="Nevis home"
-  className="font-serif text-[38px] font-normal leading-none tracking-[-0.04em] text-primary"
->
-  nevis<span className="text-accent">.</span>
-</Link>
+        <Link
+          to="/"
+          aria-label={t("nav.home")}
+          className="shrink-0 font-serif text-[38px] font-normal leading-none tracking-[-0.04em] text-primary"
+        >
+          {t("common.brand")}
+          <span className="text-accent">.</span>
+        </Link>
 
         {/* Desktop navigation */}
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-7 lg:flex">
           {navigation.map(({ label, href }) => (
             <li key={label}>
               <a
                 href={href}
-                className="text-sm text-muted transition-colors hover:text-primary"
+                className="whitespace-nowrap text-sm text-muted transition-colors hover:text-primary"
               >
-                {label}
+                {t(label)}
               </a>
             </li>
           ))}
         </ul>
 
         {/* Desktop actions */}
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="hidden items-center gap-4 lg:flex">
+          <LanguageSwitcher />
+
           <Link
             to="/login"
-            className="text-sm font-medium text-foreground hover:text-primary"
+            className="whitespace-nowrap text-sm font-medium text-foreground hover:text-primary"
           >
-            Log in
+            {t("common.login")}
           </Link>
 
           <Link
             to="/register"
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-primary-hover"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-primary px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-primary-hover"
           >
-            Get started
-            <ArrowRight size={16} />
+            {t("common.getStarted")}
+
+            <ArrowRight
+              size={16}
+              aria-hidden="true"
+              className="rtl:rotate-180"
+            />
           </Link>
         </div>
 
-        {/* Mobile menu toggle */}
-        <button
-          type="button"
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setIsMenuOpen((previous) => !previous)}
-          className="rounded-md p-2 text-primary lg:hidden"
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobile actions */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <LanguageSwitcher />
+
+          <button
+            type="button"
+            aria-label={
+              isMenuOpen
+                ? t("nav.closeMenu")
+                : t("nav.openMenu")
+            }
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsMenuOpen((previous) => !previous)}
+            className="rounded-md p-2 text-primary"
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile navigation */}
@@ -85,7 +105,7 @@ export default function Navbar() {
                   onClick={() => setIsMenuOpen(false)}
                   className="block text-sm text-muted hover:text-primary"
                 >
-                  {label}
+                  {t(label)}
                 </a>
               </li>
             ))}
@@ -97,7 +117,7 @@ export default function Navbar() {
               onClick={() => setIsMenuOpen(false)}
               className="text-sm font-medium"
             >
-              Log in
+              {t("common.login")}
             </Link>
 
             <Link
@@ -105,7 +125,7 @@ export default function Navbar() {
               onClick={() => setIsMenuOpen(false)}
               className="rounded-md bg-primary px-5 py-3 text-center text-sm text-white"
             >
-              Get started
+              {t("common.getStarted")}
             </Link>
           </div>
         </div>

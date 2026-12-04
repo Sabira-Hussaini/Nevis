@@ -1,5 +1,5 @@
 
-export type DocumentLanguage = "en" | "fa" | "prs";
+export type DocumentLanguage = "en" | "fa" | "prs" | "ps";
 
 export interface DocumentContent {
   type: string;

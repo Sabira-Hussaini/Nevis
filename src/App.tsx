@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 
 import { lazy, Suspense } from "react";
 
@@ -19,6 +20,7 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Editor = lazy(() => import("./pages/Editor"));
 
 function PageLoader() {
+  const { t } = useTranslation();
   return (
     <div
       role="status"
@@ -27,13 +29,13 @@ function PageLoader() {
     >
       <div className="flex flex-col items-center gap-6">
         <span className="font-serif text-5xl tracking-tight text-primary">
-          nevis<span className="text-accent">.</span>
+          {t("common.brand")}<span className="text-accent">.</span>
         </span>
 
         <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary/20 border-t-primary motion-reduce:animate-none" />
 
         <p className="text-sm text-muted">
-          Loading your writing space...
+          {t("common.loading")}
         </p>
       </div>
     </div>

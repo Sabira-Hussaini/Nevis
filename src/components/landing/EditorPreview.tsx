@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
 import {
@@ -8,13 +9,16 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-const originalText =
-  "I am writing to let you know that I am very interested in this opportunity.";
-
-const improvedText =
-  "I'm excited about this opportunity.";
 
 export default function EditorPreview() {
+  const { t } = useTranslation();
+
+const originalText =
+  t("landing.text18");
+
+const improvedText =
+  t("landing.text19");
+
   const [isApplied, setIsApplied] = useState(false);
 
   const currentText = isApplied
@@ -34,19 +38,18 @@ export default function EditorPreview() {
         {/* Section introduction */}
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <p className="mb-5 text-xs font-medium uppercase tracking-[0.18em] text-muted">
-            The Nevis experience
+            {t("landing.text11")}
           </p>
 
           <h2
             id="preview-heading"
             className="font-serif text-4xl font-normal tracking-tight text-primary lg:text-5xl"
           >
-            Make every word count.
+            {t("landing.text12")}
           </h2>
 
           <p className="mt-5 leading-7 text-muted">
-            A better draft is just a small edit away.
-            Try a writing suggestion below.
+            {t("landing.text13")}
           </p>
         </div>
 
@@ -63,12 +66,12 @@ export default function EditorPreview() {
               />
 
               <span className="text-sm font-medium">
-                Untitled document
+                {t("landing.text14")}
               </span>
             </div>
 
             <span className="rounded-md bg-background px-3 py-1 text-xs text-muted">
-              Interactive demo
+              {t("landing.text15")}
             </span>
           </div>
 
@@ -78,11 +81,11 @@ export default function EditorPreview() {
             <div className="flex min-h-[340px] flex-col p-7 sm:p-10">
 
               <p className="mb-7 text-xs uppercase tracking-widest text-muted">
-                Your document
+                {t("landing.text16")}
               </p>
 
               <h3 className="mb-6 font-serif text-3xl text-primary">
-                A new opportunity
+                {t("landing.text17")}
               </h3>
 
               <p
@@ -101,12 +104,11 @@ export default function EditorPreview() {
               </p>
 
               <p className="mt-6 font-serif text-lg leading-9 text-muted">
-                Thank you for considering my application.
-                I look forward to hearing from you.
+                {t("landing.text20")}
               </p>
 
               <div className="mt-auto pt-10 text-xs text-muted">
-                {wordCount + 13} words
+                {t("landing.words", { count: wordCount + t("landing.text20").trim().split(/\s+/).length })}
               </div>
             </div>
 
@@ -121,7 +123,7 @@ export default function EditorPreview() {
                 />
 
                 <h3 className="text-sm font-semibold text-primary">
-                  Writing assistant
+                  {t("landing.text21")}
                 </h3>
               </div>
 
@@ -131,17 +133,16 @@ export default function EditorPreview() {
                 {isApplied ? (
                   <div className="flex items-center gap-2 text-sm text-primary">
                     <Check size={18} aria-hidden="true" />
-                    Suggestion applied
+                    {t("landing.text22")}
                   </div>
                 ) : (
                   <>
                     <p className="text-xs font-medium uppercase tracking-wider text-muted">
-                      Clarity suggestion
+                      {t("landing.text23")}
                     </p>
 
                     <p className="mt-3 text-sm leading-6 text-foreground">
-                      Make this sentence more concise
-                      while keeping its original meaning.
+                      {t("landing.text24")}
                     </p>
 
                     <div className="mt-5 rounded-md border border-[#D8E5DA] bg-[#E7EFE8] p-4">
@@ -163,25 +164,25 @@ export default function EditorPreview() {
                 {isApplied ? (
                   <>
                     <Undo2 size={16} aria-hidden="true" />
-                    Undo changes
+                    {t("landing.text25")}
                   </>
                 ) : (
                   <>
-                    Apply suggestion
-                    <ArrowRight size={16} aria-hidden="true" />
+                    {t("landing.text26")}
+                    <ArrowRight className="rtl:rotate-180" size={16} aria-hidden="true" />
                   </>
                 )}
               </button>
 
               <p className="mt-5 text-xs leading-5 text-muted">
-                This demo uses a prepared example.
+                {t("landing.text27")}
               </p>
             </aside>
           </div>
         </div>
 
         <p className="mt-6 text-center text-sm text-muted">
-          Your ideas. Your voice. A little more clarity.
+          {t("landing.text28")}
         </p>
       </div>
     </section>

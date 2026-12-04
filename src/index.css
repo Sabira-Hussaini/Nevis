@@ -15,7 +15,7 @@
 
   --font-sans: "Inter", "Vazirmatn", sans-serif;
   --font-serif: "Lora", "Vazirmatn", serif;
-  --font-persian: "Vazirmatn", sans-serif;
+  --font-persian: "Vazirmatn", Tahoma, sans-serif;
 }
 
 html {
@@ -35,6 +35,11 @@ html[dir="rtl"] body {
   font-family: var(--font-persian);
 }
 
+html[dir="rtl"] .font-serif {
+  font-family: var(--font-persian);
+  letter-spacing: normal;
+}
+
 button {
   cursor: pointer;
 }
@@ -42,4 +47,10 @@ button {
 ::selection {
   background: #DCE8DF;
   color: #234C42;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
 import type { FormEvent } from "react";
@@ -7,6 +8,7 @@ import AuthLayout from "../features/auth/AuthLayout";
 import { supabase } from "../lib/supabase";
 
 export default function Login() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
@@ -30,7 +32,7 @@ export default function Login() {
 
       navigate("/dashboard", { replace: true });
     } catch {
-      setError("Unable to log in. Please check your credentials and try again.");
+      setError("auth.loginError");
     } finally {
       setLoading(false);
     }
@@ -38,8 +40,8 @@ export default function Login() {
 
   return (
     <AuthLayout
-      title="Welcome back."
-      description="A little space for your big ideas."
+      title={t("auth.welcome")}
+      description={t("auth.loginDescription")}
     >
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
@@ -47,12 +49,13 @@ export default function Login() {
             htmlFor="email"
             className="mb-2 block text-sm font-medium text-foreground"
           >
-            Email address
+            {t("auth.email")}
           </label>
 
           <input
             id="email"
             type="email"
+            dir="ltr"
             autoComplete="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -67,7 +70,7 @@ export default function Login() {
             htmlFor="password"
             className="mb-2 block text-sm font-medium text-foreground"
           >
-            Password
+            {t("auth.password")}
           </label>
 
           <div className="relative">
@@ -77,16 +80,16 @@ export default function Login() {
               autoComplete="current-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              placeholder="Enter your password"
+              placeholder={t("auth.enterPassword")}
               required
-              className="w-full rounded-md border border-border bg-surface py-3 pl-4 pr-12 outline-none transition-colors focus:border-primary"
+              className="w-full rounded-md border border-border bg-surface py-3 ps-4 pe-12 outline-none transition-colors focus:border-primary"
             />
 
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-muted"
+              aria-label={showPassword ? t("auth.hidePassword") : t("auth.showPassword")}
+              className="absolute end-4 top-1/2 -translate-y-1/2 text-muted"
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
@@ -98,7 +101,7 @@ export default function Login() {
             role="alert"
             className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700"
           >
-            {error}
+            {t(error)}
           </p>
         )}
 
@@ -107,18 +110,18 @@ export default function Login() {
           disabled={loading}
           className="flex w-full items-center justify-center gap-3 rounded-md bg-primary px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {loading ? "Logging in..." : "Log in"}
-          {!loading && <ArrowRight size={18} aria-hidden="true" />}
+          {loading ? t("auth.loggingIn") : t("auth.login")}
+          {!loading && <ArrowRight size={18} aria-hidden="true" className="rtl:rotate-180" />}
         </button>
       </form>
 
       <p className="mt-8 text-center text-sm text-muted">
-        New to Nevis?{" "}
+        {t("auth.newToNevis")}{" "}
         <Link
           to="/register"
           className="font-medium text-primary hover:underline"
         >
-          Create an account
+          {t("auth.createAccount")}
         </Link>
       </p>
     </AuthLayout>

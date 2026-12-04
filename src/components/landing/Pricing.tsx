@@ -1,35 +1,39 @@
+import { useTranslation } from "react-i18next";
 
 import { Check, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
+
+export default function Pricing() {
+  const { t } = useTranslation();
+
 const plans = [
   {
-    name: "Free",
-    description: "For everyday writing.",
+    name: t("landing.text43"),
+    description: t("landing.text45"),
     price: "$0",
     features: [
-      "Personal writing space",
-      "Document management",
-      "Basic formatting",
-      "Limited writing suggestions",
+      t("landing.text48"),
+      t("landing.text49"),
+      t("landing.text50"),
+      t("landing.text51"),
     ],
     isPro: false,
   },
   {
-    name: "Pro",
-    description: "For your best work.",
-    price: "Coming soon",
+    name: t("landing.text44"),
+    description: t("landing.text46"),
+    price: t("landing.text47"),
     features: [
-      "Everything in Free",
-      "Advanced writing assistance",
-      "More document storage",
-      "Advanced export options",
+      t("landing.text52"),
+      t("landing.text53"),
+      t("landing.text54"),
+      t("landing.text55"),
     ],
     isPro: true,
   },
 ];
 
-export default function Pricing() {
   return (
     <section
       id="pricing"
@@ -40,18 +44,18 @@ export default function Pricing() {
 
         <div className="mx-auto max-w-2xl text-center">
           <p className="mb-5 text-xs font-medium uppercase tracking-[0.18em] text-muted">
-            Membership
+            {t("landing.text40")}
           </p>
 
           <h2
             id="pricing-heading"
             className="font-serif text-4xl font-normal text-primary lg:text-5xl"
           >
-            Room for every writer.
+            {t("landing.text41")}
           </h2>
 
           <p className="mt-5 leading-7 text-muted">
-            Start with the essentials. Grow at your own pace.
+            {t("landing.text42")}
           </p>
         </div>
 
@@ -107,15 +111,15 @@ export default function Pricing() {
               <div className="mt-auto">
                 {plan.isPro ? (
                   <p className="rounded-md border border-white/30 py-3 text-center text-sm text-white/80">
-                    Coming soon
+                    {t("landing.text47")}
                   </p>
                 ) : (
                   <Link
                     to="/register"
                     className="flex items-center justify-center gap-3 rounded-md border border-primary px-6 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white"
                   >
-                    Get started
-                    <ArrowRight size={16} aria-hidden="true" />
+                    {t("landing.text56")}
+                    <ArrowRight className="rtl:rotate-180" size={16} aria-hidden="true" />
                   </Link>
                 )}
               </div>
@@ -124,8 +128,9 @@ export default function Pricing() {
         </div>
 
         <p className="mt-6 text-center text-xs text-muted">
-          Planned memberships. Features and availability may change before launch.
+          {t("landing.text57")}
         </p>
+Add-Content -Path .gitignore -Value @('.env.*', '!.env.example')
       </div>
     </section>
   );

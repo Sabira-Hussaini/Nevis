@@ -1,5 +1,7 @@
-﻿
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { DocumentLanguage } from "../documents/types";
 
 import {
   EditorContent,
@@ -27,7 +29,7 @@ import "./editor.css";
 interface RichTextEditorProps {
   content?: JSONContent;
   onChange?: (content: JSONContent) => void;
-  language?: "en" | "fa" | "prs";
+  language?: DocumentLanguage;
 }
 
 interface AssistantContext {
@@ -41,6 +43,9 @@ export default function RichTextEditor({
   onChange,
   language = "en",
 }: RichTextEditorProps) {
+  const { t, i18n } = useTranslation();
+
+
   const [assistant, setAssistant] =
     useState<AssistantContext | null>(null);
 
@@ -54,7 +59,7 @@ export default function RichTextEditor({
 
       Placeholder.configure({
         placeholder:
-          "Every great idea begins with a few words...",
+          () => i18n.t("editor.placeholder"),
       }),
 
       TextAlign.configure({
@@ -73,7 +78,7 @@ export default function RichTextEditor({
       attributes: {
         class: "nevis-editor",
         role: "textbox",
-        "aria-label": "Document content",
+        "aria-label": t("editor.content"),
         "aria-multiline": "true",
         lang: language,
         dir: language === "en" ? "ltr" : "rtl",
@@ -84,6 +89,27 @@ export default function RichTextEditor({
       onChange?.(editor.getJSON());
     },
   });
+
+  useEffect(() => {
+    if (!editor) return;
+
+    editor.setOptions({
+      editorProps: {
+        attributes: {
+          class: "nevis-editor",
+          role: "textbox",
+          "aria-label": t("editor.content"),
+          "aria-multiline": "true",
+          lang: language,
+          dir: language === "en" ? "ltr" : "rtl",
+        },
+      },
+    });
+
+    editor.view.dispatch(
+      editor.state.tr.setMeta("addToHistory", false)
+    );
+  }, [editor, language, t, i18n.resolvedLanguage]);
 
   const counts = useEditorState({
     editor,
@@ -159,7 +185,7 @@ export default function RichTextEditor({
     if (mode === "replace") {
       if (!assistant.hasSelection) {
         const confirmed = window.confirm(
-          "Replace the entire document with this suggestion?"
+          t("editor.confirmReplace")
         );
 
         if (!confirmed) return false;
@@ -216,7 +242,7 @@ export default function RichTextEditor({
         role="status"
         className="py-20 text-center text-muted"
       >
-        Preparing your writing space...
+        {t("editor.preparing")}
       </div>
     );
   }
@@ -229,7 +255,7 @@ export default function RichTextEditor({
         <div className="flex items-center justify-between gap-3 px-5 py-2.5">
 
           <span className="text-xs text-muted">
-            Writing space
+            {t("editor.writingSpace")}
           </span>
 
           <button
@@ -252,7 +278,7 @@ export default function RichTextEditor({
             }`}
           >
             <Feather size={16} strokeWidth={1.7} />
-            AI Assistant
+            {t("editor.assistant")}
           </button>
         </div>
 
@@ -293,8 +319,8 @@ export default function RichTextEditor({
       {/* Fixed document status */}
       <footer className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-surface px-5 py-3 text-xs text-muted">
         <span aria-live="polite">
-          {counts?.words ?? 0} words &middot;{" "}
-          {counts?.characters ?? 0} characters
+          {t("editor.words", { count: counts?.words ?? 0 })} &middot;{" "}
+          {t("editor.characters", { count: counts?.characters ?? 0 })}
         </span>
 
         <span>
@@ -302,7 +328,7 @@ export default function RichTextEditor({
             ? "English"
             : language === "fa"
               ? "Persian"
-              : "Dari"}
+              : language === "ps" ? "پښتو" : "دری"}
 
           {" "}&middot;{" "}
 

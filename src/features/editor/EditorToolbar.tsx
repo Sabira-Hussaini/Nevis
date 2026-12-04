@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 
 import type { Editor } from "@tiptap/react";
 import { useEditorState } from "@tiptap/react";
@@ -28,6 +29,8 @@ interface EditorToolbarProps {
 export default function EditorToolbar({
   editor,
 }: EditorToolbarProps) {
+  const { t } = useTranslation();
+
   const state = useEditorState({
     editor,
     selector: ({ editor }) => ({
@@ -53,13 +56,13 @@ export default function EditorToolbar({
   const groups = [
     [
       {
-        label: "Undo",
+        label: t("editor.undo"),
         icon: Undo2,
         disabled: !state.canUndo,
         action: () => editor.chain().focus().undo().run(),
       },
       {
-        label: "Redo",
+        label: t("editor.redo"),
         icon: Redo2,
         disabled: !state.canRedo,
         action: () => editor.chain().focus().redo().run(),
@@ -67,28 +70,28 @@ export default function EditorToolbar({
     ],
     [
       {
-        label: "Paragraph",
+        label: t("editor.paragraph"),
         icon: Pilcrow,
         active: state.paragraph,
         action: () =>
           editor.chain().focus().setParagraph().run(),
       },
       {
-        label: "Heading 1",
+        label: t("editor.heading1"),
         icon: Heading1,
         active: state.heading1,
         action: () =>
           editor.chain().focus().toggleHeading({ level: 1 }).run(),
       },
       {
-        label: "Heading 2",
+        label: t("editor.heading2"),
         icon: Heading2,
         active: state.heading2,
         action: () =>
           editor.chain().focus().toggleHeading({ level: 2 }).run(),
       },
       {
-        label: "Heading 3",
+        label: t("editor.heading3"),
         icon: Heading3,
         active: state.heading3,
         action: () =>
@@ -97,28 +100,28 @@ export default function EditorToolbar({
     ],
     [
       {
-        label: "Bold",
+        label: t("editor.bold"),
         icon: Bold,
         active: state.bold,
         action: () =>
           editor.chain().focus().toggleBold().run(),
       },
       {
-        label: "Italic",
+        label: t("editor.italic"),
         icon: Italic,
         active: state.italic,
         action: () =>
           editor.chain().focus().toggleItalic().run(),
       },
       {
-        label: "Underline",
+        label: t("editor.underline"),
         icon: Underline,
         active: state.underline,
         action: () =>
           editor.chain().focus().toggleUnderline().run(),
       },
       {
-        label: "Strikethrough",
+        label: t("editor.strike"),
         icon: Strikethrough,
         active: state.strike,
         action: () =>
@@ -127,21 +130,21 @@ export default function EditorToolbar({
     ],
     [
       {
-        label: "Bullet list",
+        label: t("editor.bulletList"),
         icon: List,
         active: state.bulletList,
         action: () =>
           editor.chain().focus().toggleBulletList().run(),
       },
       {
-        label: "Numbered list",
+        label: t("editor.orderedList"),
         icon: ListOrdered,
         active: state.orderedList,
         action: () =>
           editor.chain().focus().toggleOrderedList().run(),
       },
       {
-        label: "Blockquote",
+        label: t("editor.quote"),
         icon: Quote,
         active: state.blockquote,
         action: () =>
@@ -150,21 +153,21 @@ export default function EditorToolbar({
     ],
     [
       {
-        label: "Align left",
+        label: t("editor.alignLeft"),
         icon: AlignLeft,
         active: state.left,
         action: () =>
           editor.chain().focus().setTextAlign("left").run(),
       },
       {
-        label: "Align center",
+        label: t("editor.alignCenter"),
         icon: AlignCenter,
         active: state.center,
         action: () =>
           editor.chain().focus().setTextAlign("center").run(),
       },
       {
-        label: "Align right",
+        label: t("editor.alignRight"),
         icon: AlignRight,
         active: state.right,
         action: () =>
@@ -176,13 +179,13 @@ export default function EditorToolbar({
   return (
     <div
       role="group"
-      aria-label="Text formatting"
+      aria-label={t("editor.formatting")}
       className="flex flex-wrap items-center gap-2 border-b border-border bg-surface px-4 py-3"
     >
       {groups.map((group, index) => (
         <div
           key={index}
-          className="flex items-center gap-1 border-r border-border pr-2 last:border-0"
+          className="flex items-center gap-1 border-e border-border pe-2 last:border-0"
         >
           {group.map((item) => {
             const Icon = item.icon;

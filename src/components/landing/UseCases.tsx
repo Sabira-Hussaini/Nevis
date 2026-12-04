@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 
 import {
   GraduationCap,
@@ -5,28 +6,31 @@ import {
   BookOpen,
 } from "lucide-react";
 
+
+export default function UseCases() {
+  const { t } = useTranslation();
+
 const audiences = [
   {
     icon: GraduationCap,
-    title: "Students & researchers",
+    title: t("landing.text33"),
     description:
-      "Develop your ideas, structure essays, and write research with greater clarity.",
+      t("landing.text34"),
   },
   {
     icon: BriefcaseBusiness,
-    title: "Professionals",
+    title: t("landing.text35"),
     description:
-      "Communicate confidently through emails, proposals, and everyday documents.",
+      t("landing.text36"),
   },
   {
     icon: BookOpen,
-    title: "Creative minds",
+    title: t("landing.text37"),
     description:
-      "Explore ideas, tell stories, and develop your own writing style.",
+      t("landing.text38"),
   },
 ];
 
-export default function UseCases() {
   return (
     <section
       aria-labelledby="use-cases-heading"
@@ -37,7 +41,7 @@ export default function UseCases() {
         <div className="overflow-hidden rounded-xl">
           <img
             src="/images/writing-space.webp"
-            alt="An open notebook and books on a naturally lit desk"
+            alt={t("landing.text39")}
             width={800}
             height={900}
             loading="lazy"
@@ -49,18 +53,18 @@ export default function UseCases() {
         {/* Content */}
         <div>
           <p className="mb-5 text-xs font-medium uppercase tracking-[0.18em] text-muted">
-            Made for your everyday
+            {t("landing.text29")}
           </p>
 
           <h2
             id="use-cases-heading"
             className="font-serif text-4xl font-normal leading-tight tracking-tight text-primary lg:text-5xl"
           >
-            Whatever you write,
+            {t("landing.text30")}
             <br />
-            make it{" "}
+            {t("landing.text31")}{" "}
             <span className="italic text-[#A65F40]">
-              your own.
+              {t("landing.text32")}
             </span>
           </h2>
 

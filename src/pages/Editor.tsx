@@ -1,3 +1,6 @@
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "../components/common/LanguageSwitcher";
+import type { DocumentLanguage } from "../features/documents/types";
 
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -21,6 +24,9 @@ import type {
 
 function DocumentEditor({ document }: { document: Document }) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
+  const [language, setLanguage] =
+    useState<DocumentLanguage>(document.language);
 
   const [title, setTitle] = useState(document.title);
 
@@ -70,16 +76,16 @@ function DocumentEditor({ document }: { document: Document }) {
           <button
             type="button"
             onClick={handleBack}
-            aria-label="Back to dashboard"
-            title="Back to dashboard"
+            aria-label={t("editor.back")}
+            title={t("editor.back")}
             className="shrink-0 rounded-md p-1 text-muted transition-colors hover:bg-background hover:text-primary"
           >
-            <ArrowLeft size={20} />
+            <ArrowLeft size={20} className="rtl:rotate-180" />
           </button>
 
           {/* Brand */}
           <span className="shrink-0 font-serif text-2xl text-primary sm:text-3xl">
-            nevis<span className="text-accent">.</span>
+            {t("common.brand")}<span className="text-accent">.</span>
           </span>
 
           <div className="h-7 w-px shrink-0 bg-border" />
@@ -93,14 +99,45 @@ function DocumentEditor({ document }: { document: Document }) {
               setTitle(value);
 
               scheduleSave({
-                title: value.trim() || "Untitled document",
+                title: value.trim() || t("workspace.untitled"),
               });
             }}
-            aria-label="Document title"
+            aria-label={t("editor.title")}
             dir="auto"
-            placeholder="Untitled document"
+            placeholder={t("workspace.untitled")}
             className="w-full min-w-0 max-w-xs rounded-md bg-transparent px-2 py-1 text-sm font-medium text-primary outline-none transition-colors hover:bg-background focus:bg-background"
           />
+        </div>
+
+        {/* Language controls */}
+        <div className="flex flex-wrap items-center gap-2">
+          <LanguageSwitcher />
+
+          <select
+            aria-label={t("editor.documentLanguage")}
+            title={t("editor.documentLanguage")}
+            value={language}
+            onChange={(event) => {
+              const value = event.target.value;
+
+              if (
+                value === "en" ||
+                value === "prs" ||
+                value === "ps"
+              ) {
+                setLanguage(value);
+                scheduleSave({ language: value });
+              }
+            }}
+            className="rounded-md border border-border bg-surface px-3 py-2 text-sm text-primary"
+          >
+            <option value="en">English</option>
+            <option value="prs">دری</option>
+            <option value="ps">پښتو</option>
+            {language === "fa" && (
+              <option value="fa">فارسی</option>
+            )}
+          </select>
         </div>
 
         {/* Auto-save status */}
@@ -116,13 +153,9 @@ function DocumentEditor({ document }: { document: Document }) {
                 className="text-primary"
               />
 
-              <span className="hidden sm:inline">
-                All changes saved
-              </span>
+              <span className="hidden sm:inline">{t("editor.saved")}</span>
 
-              <span className="sm:hidden">
-                Saved
-              </span>
+              <span className="sm:hidden">{t("editor.savedShort")}</span>
             </>
           )}
 
@@ -130,7 +163,7 @@ function DocumentEditor({ document }: { document: Document }) {
             <>
               <Cloud size={15} />
 
-              <span>Unsaved changes</span>
+              <span>{t("editor.unsaved")}</span>
             </>
           )}
 
@@ -141,7 +174,7 @@ function DocumentEditor({ document }: { document: Document }) {
                 className="animate-spin"
               />
 
-              <span>Saving...</span>
+              <span>{t("editor.saving")}</span>
             </>
           )}
 
@@ -153,7 +186,7 @@ function DocumentEditor({ document }: { document: Document }) {
             >
               <AlertCircle size={15} />
 
-              <span>Save failed · Retry</span>
+              <span>{t("editor.saveError")}</span>
             </button>
           )}
         </div>
@@ -162,7 +195,7 @@ function DocumentEditor({ document }: { document: Document }) {
       {/* Writing workspace */}
       <RichTextEditor
         content={document.content}
-        language={document.language}
+        language={language}
         onChange={(content) => {
           scheduleSave({
             content: content as DocumentContent,
@@ -180,6 +213,7 @@ export default function Editor() {
 }
 
 function DocumentLoader({ id }: { id?: string }) {
+      const { t } = useTranslation();
   const [document, setDocument] =
     useState<Document | null>(null);
 
@@ -195,7 +229,7 @@ function DocumentLoader({ id }: { id?: string }) {
         if (cancelled) return;
 
         if (data.deleted_at) {
-          setError("This document is in the trash.");
+          setError("editor.trash");
           return;
         }
 
@@ -203,7 +237,7 @@ function DocumentLoader({ id }: { id?: string }) {
       })
       .catch(() => {
         if (!cancelled) {
-          setError("Unable to open this document.");
+          setError("editor.openError");
         }
       });
 
@@ -223,19 +257,18 @@ function DocumentLoader({ id }: { id?: string }) {
         />
 
         <h1 className="text-center font-serif text-3xl text-primary">
-          {error || "Document not found"}
+          {t(error || "editor.notFound")}
         </h1>
 
         <p className="max-w-sm text-center text-sm leading-relaxed text-muted">
-          Return to your workspace to open another
-          document or try again.
+          {t("editor.returnMessage")}
         </p>
 
         <Link
           to="/dashboard"
           className="rounded-md bg-primary px-6 py-3 text-sm text-white transition-colors hover:bg-primary-hover"
         >
-          Back to workspace
+          {t("editor.backWorkspace")}
         </Link>
       </main>
     );
@@ -255,7 +288,7 @@ function DocumentLoader({ id }: { id?: string }) {
           role="status"
           className="text-sm text-muted"
         >
-          Opening your document...
+          {t("editor.opening")}
         </p>
       </main>
     );

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
 import type { FormEvent } from "react";
@@ -7,6 +8,7 @@ import AuthLayout from "../features/auth/AuthLayout";
 import { supabase } from "../lib/supabase";
 
 export default function Register() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [fullName, setFullName] = useState("");
@@ -24,17 +26,17 @@ export default function Register() {
     setError("");
 
     if (!fullName.trim()) {
-      setError("Please enter your name.");
+      setError("auth.nameRequired");
       return;
     }
 
     if (password.length < 8) {
-      setError("Password must be at least 8 characters.");
+      setError("auth.passwordLength");
       return;
     }
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match.");
+      setError("auth.passwordMismatch");
       return;
     }
 
@@ -60,7 +62,7 @@ export default function Register() {
         setSuccess(true);
       }
     } catch {
-      setError("Unable to create your account. Please try again.");
+      setError("auth.registerError");
     } finally {
       setLoading(false);
     }
@@ -72,8 +74,8 @@ export default function Register() {
   if (success) {
     return (
       <AuthLayout
-        title="Check your inbox."
-        description="One more step before your writing journey begins."
+        title={t("auth.checkInbox")}
+        description={t("auth.inboxDescription")}
       >
         <div className="rounded-xl border border-border bg-surface p-6">
           <MailCheck
@@ -84,18 +86,19 @@ export default function Register() {
           />
 
           <p role="status" className="leading-relaxed text-muted">
-            If registration is successful, you will receive a
-            confirmation email at{" "}
-            <strong className="text-primary">{email}</strong>.
-            Follow the link to verify your account.
+            {t("auth.confirmationBefore")}{" "}
+            <strong className="text-primary">
+              <bdi>{email}</bdi>
+            </strong>.{" "}
+            {t("auth.confirmationAfter")}
           </p>
 
           <Link
             to="/login"
             className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
           >
-            Back to login
-            <ArrowRight size={16} aria-hidden="true" />
+            {t("auth.backToLogin")}
+            <ArrowRight size={16} aria-hidden="true" className="rtl:rotate-180" />
           </Link>
         </div>
       </AuthLayout>
@@ -104,8 +107,8 @@ export default function Register() {
 
   return (
     <AuthLayout
-      title="Make room for your ideas."
-      description="Your writing journey starts here."
+      title={t("auth.registerTitle")}
+      description={t("auth.registerDescription")}
     >
       <form onSubmit={handleSubmit} className="space-y-5">
 
@@ -114,14 +117,15 @@ export default function Register() {
             htmlFor="fullName"
             className="mb-2 block text-sm font-medium"
           >
-            Full name
+            {t("auth.fullName")}
           </label>
 
           <input
             id="fullName"
             type="text"
             autoComplete="name"
-            placeholder="Your name"
+            dir="auto"
+            placeholder={t("auth.yourName")}
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             required
@@ -135,12 +139,13 @@ export default function Register() {
             htmlFor="email"
             className="mb-2 block text-sm font-medium"
           >
-            Email address
+            {t("auth.email")}
           </label>
 
           <input
             id="email"
             type="email"
+            dir="ltr"
             autoComplete="email"
             placeholder="you@example.com"
             value={email}
@@ -155,7 +160,7 @@ export default function Register() {
             htmlFor="password"
             className="mb-2 block text-sm font-medium"
           >
-            Password
+            {t("auth.password")}
           </label>
 
           <div className="relative">
@@ -163,21 +168,21 @@ export default function Register() {
               id="password"
               type={showPassword ? "text" : "password"}
               autoComplete="new-password"
-              placeholder="Create a password"
+              placeholder={t("auth.createPassword")}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
               minLength={8}
-              className={`${inputClass} pr-12`}
+              className={`${inputClass} pe-12`}
             />
 
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               aria-label={
-                showPassword ? "Hide passwords" : "Show passwords"
+                showPassword ? t("auth.hidePassword") : t("auth.showPassword")
               }
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-muted"
+              className="absolute end-4 top-1/2 -translate-y-1/2 text-muted"
             >
               {showPassword ? (
                 <EyeOff size={18} />
@@ -188,7 +193,7 @@ export default function Register() {
           </div>
 
           <p className="mt-2 text-xs text-muted">
-            Use at least 8 characters.
+            {t("auth.passwordHint")}
           </p>
         </div>
 
@@ -197,14 +202,14 @@ export default function Register() {
             htmlFor="confirmPassword"
             className="mb-2 block text-sm font-medium"
           >
-            Confirm password
+            {t("auth.confirmPassword")}
           </label>
 
           <input
             id="confirmPassword"
             type={showPassword ? "text" : "password"}
             autoComplete="new-password"
-            placeholder="Repeat your password"
+            placeholder={t("auth.repeatPassword")}
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
@@ -218,7 +223,7 @@ export default function Register() {
             role="alert"
             className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700"
           >
-            {error}
+            {t(error)}
           </p>
         )}
 
@@ -227,21 +232,21 @@ export default function Register() {
           disabled={loading}
           className="flex w-full items-center justify-center gap-3 rounded-md bg-primary px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {loading ? "Creating account..." : "Create account"}
+          {loading ? t("auth.creatingAccount") : t("auth.register")}
 
           {!loading && (
-            <ArrowRight size={18} aria-hidden="true" />
+            <ArrowRight size={18} aria-hidden="true" className="rtl:rotate-180" />
           )}
         </button>
       </form>
 
       <p className="mt-8 text-center text-sm text-muted">
-        Already have an account?{" "}
+        {t("auth.existingAccount")}{" "}
         <Link
           to="/login"
           className="font-medium text-primary hover:underline"
         >
-          Log in
+          {t("auth.login")}
         </Link>
       </p>
     </AuthLayout>

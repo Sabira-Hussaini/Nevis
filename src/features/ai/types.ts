@@ -1,5 +1,5 @@
 
-export type AILanguage = "en" | "fa" | "prs";
+export type AILanguage = "en" | "fa" | "prs" | "ps";
 
 export type AIAction =
   | "grammar"

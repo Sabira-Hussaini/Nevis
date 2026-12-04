@@ -1,13 +1,17 @@
+import { useTranslation } from "react-i18next";
 
 import { Link } from "react-router-dom";
 
-const footerLinks = [
-  { label: "Features", href: "/#features" },
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "Pricing", href: "/#pricing" },
-];
 
 export default function Footer() {
+  const { t } = useTranslation();
+
+const footerLinks = [
+  { label: t("landing.text66"), href: "/#features" },
+  { label: t("landing.text67"), href: "/#how-it-works" },
+  { label: t("landing.text68"), href: "/#pricing" },
+];
+
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto max-w-7xl px-6 py-12 lg:px-10">
@@ -17,21 +21,20 @@ export default function Footer() {
           <div className="max-w-xs">
             <Link
               to="/"
-              aria-label="Nevis home"
+              aria-label={t("landing.text62")}
               className="font-serif text-[38px] leading-none tracking-tight text-primary"
             >
-              nevis<span className="text-accent">.</span>
+              {t("common.brand")}<span className="text-accent">.</span>
             </Link>
 
             <p className="mt-5 text-sm leading-7 text-muted">
-              A thoughtful space for your words,
-              your ideas, and your everyday writing.
+              {t("landing.text63")}
             </p>
           </div>
 
-          <nav aria-label="Footer navigation">
+          <nav aria-label={t("landing.text64")}>
             <h3 className="mb-5 text-sm font-semibold text-primary">
-              Product
+              {t("landing.text71")}
             </h3>
 
             <ul className="flex flex-col gap-4">
@@ -50,7 +53,7 @@ export default function Footer() {
 
           <div>
             <h3 className="mb-5 text-sm font-semibold text-primary">
-              Get started
+              {t("landing.text56")}
             </h3>
 
             <div className="flex flex-col gap-4">
@@ -58,14 +61,14 @@ export default function Footer() {
                 to="/login"
                 className="text-sm text-muted hover:text-primary"
               >
-                Log in
+                {t("landing.text69")}
               </Link>
 
               <Link
                 to="/register"
                 className="text-sm text-muted hover:text-primary"
               >
-                Create an account
+                {t("landing.text70")}
               </Link>
             </div>
           </div>
@@ -73,12 +76,11 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
           <p className="text-xs text-muted">
-            © {new Date().getFullYear()} Nevis.
-            All rights reserved.
+            © {new Date().getFullYear()} {t("common.brand")}. {t("landing.text65")}
           </p>
 
           <p className="text-xs text-muted">
-            Your words. Your voice.
+            {t("landing.text72")}
           </p>
         </div>
 

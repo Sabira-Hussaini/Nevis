@@ -1,4 +1,5 @@
-﻿
+import { useTranslation } from "react-i18next";
+
 import { useState } from "react";
 
 import {
@@ -27,14 +28,15 @@ import { useDocuments } from "../features/documents/useDocuments";
 import type { Document } from "../features/documents/types";
 
 const viewTitles: Record<string, string> = {
-  overview: "Recent documents",
-  all: "All documents",
-  favorites: "Favorites",
-  recent: "Recent documents",
-  trash: "Trash",
+  overview: "workspace.recentDocuments",
+  all: "workspace.all",
+  favorites: "workspace.favorites",
+  recent: "workspace.recentDocuments",
+  trash: "workspace.trash",
 };
 
 export default function Dashboard() {
+  const { t, i18n } = useTranslation();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -77,7 +79,7 @@ export default function Dashboard() {
   const firstName =
     typeof fullName === "string" && fullName.trim()
       ? fullName.trim().split(/\s+/)[0]
-      : "writer";
+      : t("workspace.writer");
 
   let visibleDocuments =
     view === "trash" ? trashedDocuments : documents;
@@ -111,7 +113,7 @@ export default function Dashboard() {
     if (disabled) return;
 
     const document = await addDocument({
-      title: "Untitled document",
+      title: t("workspace.untitled"),
       language: "en",
     });
 
@@ -157,28 +159,28 @@ export default function Dashboard() {
         {view === "overview" ? (
           <>
             <section>
-              <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-muted">
-                Your writing space
+              <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] rtl:tracking-normal text-muted">
+                {t("workspace.eyebrow")}
               </p>
 
               <h1 className="font-serif text-4xl font-normal tracking-tight text-primary sm:text-5xl">
-                Welcome back, {firstName}.
+                {t("workspace.welcome", { name: firstName })}
               </h1>
 
               <p className="mt-4 text-base leading-relaxed text-muted">
-                What would you like to write today?
+                {t("workspace.question")}
               </p>
             </section>
 
             <section
-              aria-label="Quick actions"
+              aria-label={t("workspace.quickActions")}
               className="mt-10 grid gap-4 sm:grid-cols-2"
             >
               <button
                 type="button"
                 onClick={handleCreateDocument}
                 disabled={disabled}
-                className="group rounded-xl border border-[#CCD7C9] bg-[#E5EBE2] p-6 text-left transition-colors hover:bg-[#DCE5DC] disabled:opacity-60 sm:p-8"
+                className="group rounded-xl border border-[#CCD7C9] bg-[#E5EBE2] p-6 text-start transition-colors hover:bg-[#DCE5DC] disabled:opacity-60 sm:p-8"
               >
                 <div className="flex items-start justify-between">
                   <FilePlus2
@@ -189,23 +191,23 @@ export default function Dashboard() {
 
                   <ArrowUpRight
                     size={20}
-                    className="text-primary/60 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+                    className="text-primary/60 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
                   />
                 </div>
 
                 <h2 className="mt-8 font-serif text-2xl text-primary">
-                  {creating ? "Creating..." : "Blank document"}
+                  {creating ? t("workspace.creating") : t("workspace.blank")}
                 </h2>
 
                 <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Start from scratch and make room for your ideas.
+                  {t("workspace.blankDescription")}
                 </p>
               </button>
 
               <button
                 type="button"
                 disabled
-                className="rounded-xl border border-border bg-surface p-6 text-left disabled:cursor-not-allowed sm:p-8"
+                className="rounded-xl border border-border bg-surface p-6 text-start disabled:cursor-not-allowed sm:p-8"
               >
                 <div className="flex items-start justify-between">
                   <LayoutTemplate
@@ -215,38 +217,38 @@ export default function Dashboard() {
                   />
 
                   <span className="rounded-full border border-border px-3 py-1 text-[10px] text-muted">
-                    Coming soon
+                    {t("workspace.comingSoon")}
                   </span>
                 </div>
 
                 <h2 className="mt-8 font-serif text-2xl text-primary">
-                  Templates
+                  {t("workspace.templates")}
                 </h2>
 
                 <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Find a starting point for your next piece of writing.
+                  {t("workspace.templatesDescription")}
                 </p>
               </button>
             </section>
           </>
         ) : (
           <section>
-            <p className="mb-4 text-xs uppercase tracking-widest text-muted">
-              Workspace
+            <p className="mb-4 text-xs uppercase tracking-widest rtl:tracking-normal text-muted">
+              {t("workspace.workspace")}
             </p>
 
             <h1 className="font-serif text-4xl text-primary">
-              {viewTitles[view]}
+              {t(viewTitles[view])}
             </h1>
 
             <p className="mt-3 text-sm text-muted">
               {view === "trash"
-                ? "Restore documents or permanently remove them."
+                ? t("workspace.trashDescription")
                 : view === "favorites"
-                  ? "Keep your important writing close."
+                  ? t("workspace.favoritesDescription")
                   : view === "recent"
-                    ? "Documents edited in the last seven days."
-                    : "A place for everything you write."}
+                    ? t("workspace.recentDescription")
+                    : t("workspace.allDescription")}
             </p>
           </section>
         )}
@@ -254,14 +256,11 @@ export default function Dashboard() {
         <section className="mt-12">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <h2 className="font-serif text-2xl text-primary">
-              {view === "overview" ? "Recent documents" : "Documents"}
+              {view === "overview" ? t("workspace.recentDocuments") : t("workspace.documents")}
             </h2>
 
             <span className="text-sm text-muted">
-              {visibleDocuments.length}{" "}
-              {visibleDocuments.length === 1
-                ? "document"
-                : "documents"}
+              {t("workspace.count", { count: visibleDocuments.length })}
             </span>
           </div>
 
@@ -271,8 +270,8 @@ export default function Dashboard() {
             <input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search your documents..."
-              aria-label="Search documents"
+              placeholder={t("workspace.searchPlaceholder")}
+              aria-label={t("workspace.search")}
               className="min-w-0 flex-1 bg-transparent text-sm outline-none"
             />
 
@@ -280,7 +279,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                aria-label="Clear search"
+                aria-label={t("workspace.clearSearch")}
                 className="text-muted hover:text-primary"
               >
                 <X size={16} />
@@ -293,7 +292,7 @@ export default function Dashboard() {
               role="alert"
               className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
             >
-              <p>{error}</p>
+              <p>{t("workspace.operationError")}</p>
 
               <button
                 type="button"
@@ -301,7 +300,7 @@ export default function Dashboard() {
                 onClick={() => void refresh()}
                 className="underline disabled:opacity-50"
               >
-                Refresh documents
+                {t("workspace.refresh")}
               </button>
             </div>
           )}
@@ -311,7 +310,7 @@ export default function Dashboard() {
               role="status"
               className="flex min-h-64 items-center justify-center rounded-xl border border-border bg-surface text-sm text-muted"
             >
-              Loading your documents...
+              {t("workspace.loading")}
             </div>
           ) : visibleDocuments.length === 0 ? (
             <div className="flex min-h-64 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface p-8 text-center">
@@ -327,30 +326,30 @@ export default function Dashboard() {
 
               <h3 className="font-serif text-2xl text-primary">
                 {error
-                  ? "Documents unavailable"
+                  ? t("workspace.unavailable")
                   : search
-                    ? "No matching documents"
+                    ? t("workspace.noMatching")
                     : view === "trash"
-                      ? "Your trash is empty"
+                      ? t("workspace.emptyTrash")
                       : view === "favorites"
-                        ? "No favorites yet"
+                        ? t("workspace.noFavorites")
                         : view === "recent"
-                          ? "No recent documents"
-                          : "A fresh start."}
+                          ? t("workspace.noRecent")
+                          : t("workspace.freshStart")}
               </h3>
 
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
                 {error
-                  ? "Please refresh and try again."
+                  ? t("workspace.tryAgain")
                   : search
-                    ? "Try a different search term."
+                    ? t("workspace.differentSearch")
                     : view === "favorites"
-                      ? "Star a document to find it here."
+                      ? t("workspace.starHint")
                       : view === "trash"
-                        ? "Deleted documents will appear here."
+                        ? t("workspace.trashHint")
                         : view === "recent"
-                          ? "Recently edited documents will appear here."
-                          : "Your documents will appear here once you start writing."}
+                          ? t("workspace.recentHint")
+                          : t("workspace.startHint")}
               </p>
 
               {!error &&
@@ -363,7 +362,7 @@ export default function Dashboard() {
                     className="mt-6 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-primary-hover disabled:opacity-60"
                   >
                     <FilePlus2 size={16} />
-                    Create a document
+                    {t("workspace.createDocument")}
                   </button>
                 )}
             </div>
@@ -401,12 +400,12 @@ export default function Dashboard() {
                     )}
 
                     <p className="mt-1 text-xs text-muted">
-                      {view === "trash" ? "Deleted " : "Edited "}
+                      {t(view === "trash" ? "workspace.deleted" : "workspace.edited")}{" "}
                       {new Date(
                         view === "trash"
                           ? document.deleted_at || document.updated_at
                           : document.updated_at
-                      ).toLocaleDateString()}
+                      ).toLocaleDateString(i18n.resolvedLanguage === "prs" ? "fa-AF" : i18n.resolvedLanguage)}
                     </p>
                   </div>
 
@@ -419,8 +418,8 @@ export default function Dashboard() {
                       <>
                         <button
                           type="button"
-                          title="Restore document"
-                          aria-label={`Restore ${document.title}`}
+                          title={t("workspace.restore")}
+                          aria-label={`${t("workspace.restore")}: ${document.title}`}
                           disabled={disabled}
                           onClick={() =>
                             void recoverDocument(document.id)
@@ -432,8 +431,8 @@ export default function Dashboard() {
 
                         <button
                           type="button"
-                          title="Delete permanently"
-                          aria-label={`Permanently delete ${document.title}`}
+                          title={t("workspace.deletePermanently")}
+                          aria-label={`${t("workspace.deletePermanently")}: ${document.title}`}
                           disabled={disabled}
                           onClick={() => setDeleting(document)}
                           className="rounded-md p-2 text-red-700 hover:bg-red-50 disabled:opacity-50"
@@ -447,10 +446,10 @@ export default function Dashboard() {
                           type="button"
                           title={
                             document.is_favorite
-                              ? "Remove from favorites"
-                              : "Add to favorites"
+                              ? t("workspace.removeFavorite")
+                              : t("workspace.addFavorite")
                           }
-                          aria-label={`Favorite ${document.title}`}
+                          aria-label={`${t(document.is_favorite ? "workspace.removeFavorite" : "workspace.addFavorite")}: ${document.title}`}
                           aria-pressed={document.is_favorite}
                           disabled={disabled}
                           onClick={() =>
@@ -474,8 +473,8 @@ export default function Dashboard() {
 
                         <button
                           type="button"
-                          title="Rename document"
-                          aria-label={`Rename ${document.title}`}
+                          title={t("workspace.rename")}
+                          aria-label={`${t("workspace.rename")}: ${document.title}`}
                           disabled={disabled}
                           onClick={() => openRename(document)}
                           className="rounded-md p-2 text-muted hover:bg-background hover:text-primary disabled:opacity-50"
@@ -485,8 +484,8 @@ export default function Dashboard() {
 
                         <button
                           type="button"
-                          title="Move to trash"
-                          aria-label={`Move ${document.title} to trash`}
+                          title={t("workspace.moveToTrash")}
+                          aria-label={`${t("workspace.moveToTrash")}: ${document.title}`}
                           disabled={disabled}
                           onClick={() =>
                             void trashDocument(document.id)
@@ -498,11 +497,11 @@ export default function Dashboard() {
 
                         <Link
                           to={`/editor/${document.id}`}
-                          title="Open document"
-                          aria-label={`Open ${document.title}`}
+                          title={t("workspace.open")}
+                          aria-label={`${t("workspace.open")}: ${document.title}`}
                           className="rounded-md p-2 text-muted hover:bg-background hover:text-primary"
                         >
-                          <ArrowUpRight size={18} />
+                          <ArrowUpRight size={18} className="rtl:-scale-x-100" />
                         </Link>
                       </>
                     )}
@@ -517,8 +516,8 @@ export default function Dashboard() {
               to="/dashboard?view=all"
               className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
             >
-              View all documents
-              <ArrowUpRight size={16} />
+              {t("workspace.viewAll")}
+              <ArrowUpRight size={16} className="rtl:-scale-x-100" />
             </Link>
           )}
         </section>
@@ -540,11 +539,11 @@ export default function Dashboard() {
               id="rename-heading"
               className="font-serif text-2xl text-primary"
             >
-              Rename document
+              {t("workspace.rename")}
             </h2>
 
             <p className="mt-2 text-sm text-muted">
-              Give your writing a new title.
+              {t("workspace.renameDescription")}
             </p>
 
             <input
@@ -553,7 +552,7 @@ export default function Dashboard() {
               onChange={(event) =>
                 setNewTitle(event.target.value)
               }
-              aria-label="New document title"
+              aria-label={t("workspace.newTitle")}
               dir="auto"
               required
               className="mt-6 w-full rounded-md border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary"
@@ -561,7 +560,7 @@ export default function Dashboard() {
 
             {error && (
               <p role="alert" className="mt-3 text-sm text-red-700">
-                {error}
+                {t("workspace.operationError")}
               </p>
             )}
 
@@ -572,7 +571,7 @@ export default function Dashboard() {
                 onClick={() => setRenaming(null)}
                 className="rounded-md border border-border px-4 py-2.5 text-sm text-muted"
               >
-                Cancel
+                {t("workspace.cancel")}
               </button>
 
               <button
@@ -580,7 +579,7 @@ export default function Dashboard() {
                 disabled={disabled || !newTitle.trim()}
                 className="rounded-md bg-primary px-5 py-2.5 text-sm text-white hover:bg-primary-hover disabled:opacity-50"
               >
-                {busy ? "Saving..." : "Save title"}
+                {busy ? t("workspace.saving") : t("workspace.saveTitle")}
               </button>
             </div>
           </form>
@@ -601,17 +600,16 @@ export default function Dashboard() {
               id="delete-heading"
               className="font-serif text-2xl text-primary"
             >
-              Delete permanently?
+              {t("workspace.deleteQuestion")}
             </h2>
 
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              "{deleting.title}" will be permanently deleted.
-              This action cannot be undone.
+              {t("workspace.deleteWarning", { title: deleting.title })}
             </p>
 
             {error && (
               <p role="alert" className="mt-3 text-sm text-red-700">
-                {error}
+                {t("workspace.operationError")}
               </p>
             )}
 
@@ -623,7 +621,7 @@ export default function Dashboard() {
                 onClick={() => setDeleting(null)}
                 className="rounded-md border border-border px-4 py-2.5 text-sm text-muted"
               >
-                Cancel
+                {t("workspace.cancel")}
               </button>
 
               <button
@@ -632,7 +630,7 @@ export default function Dashboard() {
                 onClick={() => void handleDelete()}
                 className="rounded-md bg-red-700 px-5 py-2.5 text-sm text-white hover:bg-red-800 disabled:opacity-50"
               >
-                {busy ? "Deleting..." : "Delete permanently"}
+                {busy ? t("workspace.deleting") : t("workspace.deletePermanently")}
               </button>
             </div>
           </div>

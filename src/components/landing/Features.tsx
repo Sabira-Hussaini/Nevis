@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 
 import {
   PenLine,
@@ -6,34 +7,37 @@ import {
   Languages,
 } from "lucide-react";
 
+
+export default function Features() {
+  const { t } = useTranslation();
+
 const features = [
   {
     icon: PenLine,
-    title: "Write freely",
+    title: t("landing.text3"),
     description:
-      "A quiet, distraction-free space to turn your thoughts into words.",
+      t("landing.text4"),
   },
   {
     icon: SpellCheck,
-    title: "Find the right words",
+    title: t("landing.text5"),
     description:
-      "Improve clarity, grammar, and style without losing your own voice.",
+      t("landing.text6"),
   },
   {
     icon: FolderOpen,
-    title: "Stay organized",
+    title: t("landing.text7"),
     description:
-      "Keep your documents, drafts, and ideas together in one workspace.",
+      t("landing.text8"),
   },
   {
     icon: Languages,
-    title: "Beyond languages",
+    title: t("landing.text9"),
     description:
-      "Express yourself naturally across different languages.",
+      t("landing.text10"),
   },
 ];
 
-export default function Features() {
   return (
     <section
       id="features"
@@ -44,18 +48,18 @@ export default function Features() {
 
         <div className="mx-auto max-w-2xl text-center">
           <p className="mb-5 text-xs font-medium uppercase tracking-[0.18em] text-muted">
-            Built for every kind of writer
+            {t("landing.text0")}
           </p>
 
           <h2
             id="features-heading"
             className="font-serif text-4xl font-normal tracking-tight text-primary lg:text-5xl"
           >
-            Everything your words need.
+            {t("landing.text1")}
           </h2>
 
           <p className="mt-5 text-base leading-relaxed text-muted">
-            From your first thought to your final draft.
+            {t("landing.text2")}
           </p>
         </div>
 
