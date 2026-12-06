@@ -24,13 +24,13 @@ export async function generateAI(
 
   if (!text) {
     throw new Error(
-      "Please select or write some text first."
+      "ai.errors.empty"
     );
   }
 
   if (text.length > 12000) {
     throw new Error(
-      "Please select a shorter piece of text."
+      "ai.errors.tooLong"
     );
   }
 
@@ -39,7 +39,7 @@ export async function generateAI(
     !request.instruction?.trim()
   ) {
     throw new Error(
-      "Please enter an instruction."
+      "ai.errors.instruction"
     );
   }
 
@@ -88,7 +88,7 @@ export async function generateAI(
     if (!response.ok) {
       if (response.status === 404) {
         throw new Error(
-          "AI model not found. Make sure Qwen2.5 is installed."
+          "ai.errors.model"
         );
       }
 
@@ -97,12 +97,12 @@ export async function generateAI(
         response.status === 503
       ) {
         throw new Error(
-          "Ollama is not available. Please start Ollama and try again."
+          "ai.errors.unavailable"
         );
       }
 
       throw new Error(
-        `AI request failed (${response.status}).`
+        "ai.errors.request"
       );
     }
 
@@ -110,14 +110,14 @@ export async function generateAI(
       await response.json();
 
     if (data.error) {
-      throw new Error(data.error);
+      throw new Error("ai.errors.request");
     }
 
     const result = data.response?.trim();
 
     if (!result) {
       throw new Error(
-        "The AI returned an empty response. Please try again."
+        "ai.errors.emptyResponse"
       );
     }
 
@@ -131,14 +131,14 @@ export async function generateAI(
       error.name === "AbortError"
     ) {
       throw new Error(
-        "The AI is taking too long. Try a shorter text.",
+        "ai.errors.timeout",
         { cause: error }
       );
     }
 
     if (error instanceof TypeError) {
       throw new Error(
-        "Unable to connect to the local AI service. Make sure Ollama is running.",
+        "ai.errors.connection",
         { cause: error }
       );
     }
@@ -148,7 +148,7 @@ export async function generateAI(
     }
 
     throw new Error(
-      "Something went wrong. Please try again.",
+      "ai.errors.generic",
       { cause: error }
     );
   } finally {

@@ -35,8 +35,12 @@ export function useAI() {
 
       setError(
         error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again."
+          ? (
+              error.message.startsWith("ai.errors.")
+                ? error.message
+                : "ai.errors.generic"
+            )
+          : "ai.errors.generic"
       );
 
       setStatus("error");
