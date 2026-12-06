@@ -1,21 +1,5 @@
-
-import type {
-  AIRequest,
-  AIResponse,
-} from "./types";
-
-import {
-  SYSTEM_PROMPT,
-  buildPrompt,
-} from "./prompts";
-
-interface OllamaResponse {
-  response?: string;
-  done?: boolean;
-  error?: string;
-}
-
-const MODEL = "qwen2.5:1.5b";
+import type { AIRequest, AIResponse } from "./types";
+import { supabase } from "../../lib/supabase";
 
 export async function generateAI(
   request: AIRequest
@@ -23,134 +7,103 @@ export async function generateAI(
   const text = request.text.trim();
 
   if (!text) {
-    throw new Error(
-      "ai.errors.empty"
-    );
+    throw new Error("ai.errors.empty");
   }
 
   if (text.length > 12000) {
-    throw new Error(
-      "ai.errors.tooLong"
-    );
+    throw new Error("ai.errors.tooLong");
   }
 
   if (
     request.action === "custom" &&
     !request.instruction?.trim()
   ) {
-    throw new Error(
-      "ai.errors.instruction"
-    );
+    throw new Error("ai.errors.instruction");
   }
 
   const controller = new AbortController();
 
   const timeout = setTimeout(() => {
     controller.abort();
-  }, 180000);
+  }, 60000);
 
   try {
-    const response = await fetch(
-      "/api/ai/generate",
-      {
-        method: "POST",
+    const { data: sessionData, error } = await supabase.auth.getSession();
 
-        headers: {
-          "Content-Type": "application/json",
-        },
-
-        signal: controller.signal,
-
-        body: JSON.stringify({
-          model: MODEL,
-
-          system: SYSTEM_PROMPT,
-
-          prompt: buildPrompt({
-            ...request,
-            text,
-          }),
-
-          stream: false,
-
-          keep_alive: "5m",
-
-          options: {
-            temperature: 0.2,
-            top_p: 0.9,
-            num_predict: 768,
-            num_ctx: 4096,
-          },
-        }),
-      }
-    );
-
-    if (!response.ok) {
-      if (response.status === 404) {
-        throw new Error(
-          "ai.errors.model"
-        );
-      }
-
-      if (
-        response.status === 502 ||
-        response.status === 503
-      ) {
-        throw new Error(
-          "ai.errors.unavailable"
-        );
-      }
-
-      throw new Error(
-        "ai.errors.request"
-      );
+    if (error || !sessionData.session?.access_token) {
+      throw new Error("ai.errors.unauthorized");
     }
 
-    const data: OllamaResponse =
-      await response.json();
+    const response = await fetch("/api/ai/generate", {
+      method: "POST",
 
-    if (data.error) {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${sessionData.session.access_token}`,
+      },
+
+      signal: controller.signal,
+
+      body: JSON.stringify({
+        ...request,
+        text,
+      }),
+    });
+
+    if (!response.ok) {
+      if (response.status === 401) {
+        throw new Error("ai.errors.unauthorized");
+      }
+
+      if (response.status === 429) {
+        throw new Error("ai.errors.rateLimit");
+      }
+      if ([502, 503, 504].includes(response.status)) {
+        throw new Error("ai.errors.unavailable");
+      }
+
       throw new Error("ai.errors.request");
     }
 
-    const result = data.response?.trim();
+    const data = await response.json();
 
-    if (!result) {
-      throw new Error(
-        "ai.errors.emptyResponse"
-      );
+    if (
+      typeof data.text !== "string" ||
+      !data.text.trim()
+    ) {
+      throw new Error("ai.errors.emptyResponse");
+    }
+
+    if (typeof data.isMock !== "boolean") {
+      throw new Error("ai.errors.request");
     }
 
     return {
-      text: result,
-      isMock: false,
+      text: data.text.trim(),
+      isMock: data.isMock,
     };
-    } catch (error) {
+
+  } catch (error) {
     if (
       error instanceof Error &&
       error.name === "AbortError"
     ) {
-      throw new Error(
-        "ai.errors.timeout",
-        { cause: error }
-      );
+      throw new Error("ai.errors.timeout", { cause: error });
     }
 
     if (error instanceof TypeError) {
-      throw new Error(
-        "ai.errors.connection",
-        { cause: error }
-      );
+      throw new Error("ai.errors.connection", { cause: error });
     }
 
-    if (error instanceof Error) {
+    if (
+      error instanceof Error &&
+      error.message.startsWith("ai.errors.")
+    ) {
       throw error;
     }
 
-    throw new Error(
-      "ai.errors.generic",
-      { cause: error }
-    );
+    throw new Error("ai.errors.generic", { cause: error });
+
   } finally {
     clearTimeout(timeout);
   }

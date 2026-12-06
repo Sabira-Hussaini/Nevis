@@ -290,7 +290,7 @@
     "instructionPlaceholder": "Tell Nevis what to do...",
     "preparing": "Preparing your suggestion...",
     "suggested": "Suggested text",
-    "demo": "Demo result",
+    "demo": "Demo response",
     "replaceSelection": "Replace selection",
     "replaceDocument": "Replace document",
     "insert": "Insert after text",
@@ -304,7 +304,7 @@
     "emptyDescription": "Choose an action to refine your writing. Your original text stays unchanged until you apply a suggestion.",
     "generating": "Generating...",
     "generate": "Generate suggestion",
-    "footer": "Local AI · Review suggestions before applying.",
+    "footer": "Demo mode. AI responses are for testing only.",
     "errors": {
       "empty": "Please select or write some text first.",
       "tooLong": "Please select a shorter piece of text.",
@@ -315,7 +315,9 @@
       "emptyResponse": "The AI returned an empty response. Please try again.",
       "timeout": "The AI is taking too long. Try a shorter text.",
       "connection": "Unable to connect to the local AI service. Make sure Ollama is running.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "unauthorized": "Please sign in again to use the AI assistant.",
+      "rateLimit": "Too many requests. Please wait one minute."
     }
   }
 }

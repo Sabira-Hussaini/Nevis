@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "optimize:images": "node scripts/optimize-images.mjs"
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "dev:server": "node --env-file=.env.local server/index.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
