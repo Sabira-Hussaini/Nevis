@@ -1,3 +1,4 @@
+import ExportMenu from "../features/export/ExportMenu";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "../components/common/LanguageSwitcher";
 import type { DocumentLanguage } from "../features/documents/types";
@@ -112,6 +113,17 @@ function DocumentEditor({ document }: { document: Document }) {
         {/* Language controls */}
         <div className="flex flex-wrap items-center gap-2">
           <LanguageSwitcher />
+
+          <ExportMenu
+            documentId={document.id}
+            title={title}
+            language={language}
+            getText={() =>
+              window.document.querySelector<HTMLElement>(
+                ".tiptap"
+              )?.innerText ?? ""
+            }
+          />
 
           <select
             aria-label={t("editor.documentLanguage")}
