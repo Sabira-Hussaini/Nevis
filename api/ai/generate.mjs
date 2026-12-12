@@ -1,8 +1,7 @@
 import { checkPersistentRateLimit } from "../../server/ai/rateLimit.mjs";
-import { generateAI } from "../../server/ai/service.mjs";
+import { validateAIRequest } from "../../server/ai/validation.mjs";
+import { generateWithProvider } from "../../server/ai/providers/index.mjs";
 import { authenticate } from "../../server/ai/security.mjs";
-
-const MAX_BODY_SIZE = 128 * 1024;
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -36,10 +35,10 @@ export default async function handler(req, res) {
     });
   }
 
-  let body;
+  let request;
 
   try {
-    body = typeof req.body === "string"
+    const body = typeof req.body === "string"
       ? JSON.parse(req.body)
       : req.body;
 
@@ -49,39 +48,39 @@ export default async function handler(req, res) {
       });
     }
 
-    if (Buffer.byteLength(JSON.stringify(body), "utf8") > MAX_BODY_SIZE) {
+    if (Buffer.byteLength(JSON.stringify(body), "utf8") > 131072) {
       return res.status(413).json({
         error: "Request too large."
       });
     }
+
+    request = validateAIRequest(body);
   } catch {
     return res.status(400).json({
-      error: "Invalid JSON."
+      error: "Invalid request."
     });
   }
 
-  let allowed;
-
   try {
-    allowed = await checkPersistentRateLimit(req);
+    const allowed = await checkPersistentRateLimit(req);
+
+    if (!allowed) {
+      return res.status(429).json({
+        error: "Too many requests."
+      });
+    }
   } catch {
     return res.status(503).json({
       error: "Rate limit service unavailable."
     });
   }
 
-  if (!allowed) {
-    return res.status(429).json({
-      error: "Too many requests."
-    });
-  }
-
   try {
-    const result = await generateAI(body);
+    const result = await generateWithProvider(request);
     return res.status(200).json(result);
   } catch {
-    return res.status(400).json({
-      error: "Invalid request."
+    return res.status(502).json({
+      error: "AI provider unavailable."
     });
   }
 }
